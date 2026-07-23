@@ -1,0 +1,22 @@
+﻿{
+  "feature_name": "〇×ゲーム",
+  "created_at": "2026-03-11T15:37:26+09:00",
+  "updated_at": "2026-07-23T17:03:43+09:00",
+  "language": "ja",
+  "phase": "design_generated",
+  "approvals": {
+    "requirements": {
+      "generated": true,
+      "approved": true
+    },
+    "design": {
+      "generated": true,
+      "approved": false
+    },
+    "tasks": {
+      "generated": false,
+      "approved": false
+    }
+  },
+  "ready_for_implementation": false
+}
