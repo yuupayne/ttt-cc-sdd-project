@@ -10,6 +10,13 @@ enum class Mark {
     Cross,
 };
 
+enum class MoveResult {
+    Accepted,
+    OutOfBounds,
+    Occupied,
+    InvalidMark,
+};
+
 class GameBoard {
 public:
     static constexpr std::size_t kBoardSize = 3;
@@ -17,6 +24,7 @@ public:
     GameBoard();
 
     Mark markAt(std::size_t row, std::size_t column) const;
+    MoveResult placeMark(std::size_t row, std::size_t column, Mark mark);
     void reset();
 
 private:
