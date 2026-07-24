@@ -6,8 +6,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(tic_tac_toe_core INTERFACE)
-target_include_directories(tic_tac_toe_core INTERFACE
+add_library(tic_tac_toe_core
+    src/game_board.cpp
+)
+target_include_directories(tic_tac_toe_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
@@ -20,9 +22,9 @@ include(CTest)
 
 if(BUILD_TESTING)
     add_executable(tic_tac_toe_tests
-        tests/smoke_test.cpp
+        tests/game_board_test.cpp
     )
     target_link_libraries(tic_tac_toe_tests PRIVATE tic_tac_toe_core)
 
-    add_test(NAME tic_tac_toe_smoke COMMAND tic_tac_toe_tests)
+    add_test(NAME game_board COMMAND tic_tac_toe_tests)
 endif()
