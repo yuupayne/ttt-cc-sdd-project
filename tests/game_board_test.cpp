@@ -13,13 +13,22 @@ void assertAllCellsAreEmpty(const GameBoard& board) {
     }
 }
 
-void testPlacesMarkInEmptyCell() {
+void testInitializesAllCellsAsEmpty() {
     GameBoard board;
 
-    const MoveResult result = board.placeMark(1, 2, Mark::Circle);
+    assertAllCellsAreEmpty(board);
+}
 
-    assert(result == MoveResult::Accepted);
+void testPlacesCircleAndCrossInEmptyCells() {
+    GameBoard board;
+
+    const MoveResult circleResult = board.placeMark(1, 2, Mark::Circle);
+    const MoveResult crossResult = board.placeMark(2, 0, Mark::Cross);
+
+    assert(circleResult == MoveResult::Accepted);
+    assert(crossResult == MoveResult::Accepted);
     assert(board.markAt(1, 2) == Mark::Circle);
+    assert(board.markAt(2, 0) == Mark::Cross);
 }
 
 void testRejectsPlacementInOccupiedCellWithoutChangingBoard() {
@@ -50,17 +59,23 @@ void testRejectsEmptyMarkWithoutChangingBoard() {
     assertAllCellsAreEmpty(board);
 }
 
+void testResetClearsAllPlacedMarks() {
+    GameBoard board;
+    assert(board.placeMark(0, 0, Mark::Circle) == MoveResult::Accepted);
+    assert(board.placeMark(2, 2, Mark::Cross) == MoveResult::Accepted);
+
+    board.reset();
+
+    assertAllCellsAreEmpty(board);
+}
+
 }  // namespace
 
 int main() {
-    GameBoard board;
-    assertAllCellsAreEmpty(board);
-
-    board.reset();
-    assertAllCellsAreEmpty(board);
-
-    testPlacesMarkInEmptyCell();
+    testInitializesAllCellsAsEmpty();
+    testPlacesCircleAndCrossInEmptyCells();
     testRejectsPlacementInOccupiedCellWithoutChangingBoard();
     testRejectsOutOfBoundsPlacementWithoutChangingBoard();
     testRejectsEmptyMarkWithoutChangingBoard();
+    testResetClearsAllPlacedMarks();
 }

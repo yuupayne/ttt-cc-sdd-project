@@ -50,3 +50,10 @@ Project memory keeps persistent guidance (steering, specs notes, component docs)
 - Load entire `.kiro/steering/` as project memory
 - Default files: `product.md`, `tech.md`, `structure.md`
 - Custom files are supported (managed via `/prompts:kiro-steering-custom`)
+
+## 文字コード
+
+- 日本語を含むファイルはUTF-8として読み込むこと。
+- PowerShellでファイルを読む場合は、必要に応じて
+  `Get-Content -Encoding UTF8` を使用すること。
+- 文字化けした内容を解釈したり、そのままファイルへ書き戻したりしないこと。
