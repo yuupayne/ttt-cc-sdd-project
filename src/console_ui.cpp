@@ -19,6 +19,19 @@ const char* markText(Mark mark) {
     return " ";
 }
 
+void displayMarkCell(std::ostream& output, Mark mark) {
+    if (mark == Mark::Empty) {
+        output << "   ";
+        return;
+    }
+
+    output << markText(mark) << ' ';
+}
+
+void displayNumberCell(std::ostream& output, std::size_t cellNumber) {
+    output << ' ' << cellNumber << ' ';
+}
+
 }  // namespace
 
 ConsoleUi::ConsoleUi(std::istream& input, std::ostream& output)
@@ -31,7 +44,7 @@ void ConsoleUi::run() {
         while (rules.gameResult() == GameResult::InProgress) {
             displayBoard(rules);
             output_ << "手番: " << markText(rules.currentTurn()) << '\n';
-            output_ << "行 列を1から3で入力してください (例: 1 2): ";
+            output_ << "マス番号を1から9で入力してください (例: 5): ";
 
             std::string moveInput;
             if (!std::getline(input_, moveInput)) {
@@ -41,7 +54,7 @@ void ConsoleUi::run() {
             std::size_t row = 0;
             std::size_t column = 0;
             if (!parseMoveInput(moveInput, row, column)) {
-                output_ << "入力形式または範囲外です。行と列を1から3の整数で入力してください。\n";
+                output_ << "入力形式または範囲外です。マス番号を1から9の整数で入力してください。\n";
                 continue;
             }
 
@@ -67,37 +80,46 @@ bool ConsoleUi::parseMoveInput(
     std::size_t& row,
     std::size_t& column) {
     std::istringstream parser(input);
-    long inputRow = 0;
-    long inputColumn = 0;
+    long inputCellNumber = 0;
     std::string extraInput;
 
-    if (!(parser >> inputRow >> inputColumn) || parser >> extraInput) {
+    if (!(parser >> inputCellNumber) || parser >> extraInput) {
         return false;
     }
 
-    if (inputRow < 1 || inputRow > static_cast<long>(GameBoard::kBoardSize) ||
-        inputColumn < 1 || inputColumn > static_cast<long>(GameBoard::kBoardSize)) {
+    const long maxCellNumber = static_cast<long>(
+        GameBoard::kBoardSize * GameBoard::kBoardSize);
+    if (inputCellNumber < 1 || inputCellNumber > maxCellNumber) {
         return false;
     }
 
-    row = static_cast<std::size_t>(inputRow - 1);
-    column = static_cast<std::size_t>(inputColumn - 1);
+    const std::size_t cellIndex = static_cast<std::size_t>(inputCellNumber - 1);
+    row = cellIndex / GameBoard::kBoardSize;
+    column = cellIndex % GameBoard::kBoardSize;
     return true;
 }
 
 void ConsoleUi::displayBoard(const GameRules& rules) const {
-    output_ << "\n盤面:\n";
+    output_ << "\n盤面:            マス番号\n";
     for (std::size_t row = 0; row < GameBoard::kBoardSize; ++row) {
-        output_ << ' ';
         for (std::size_t column = 0; column < GameBoard::kBoardSize; ++column) {
-            output_ << markText(rules.board().markAt(row, column));
+            displayMarkCell(output_, rules.board().markAt(row, column));
             if (column + 1 < GameBoard::kBoardSize) {
-                output_ << " | ";
+                output_ << '|';
+            }
+        }
+        output_ << "      ";
+        for (std::size_t column = 0; column < GameBoard::kBoardSize; ++column) {
+            displayNumberCell(
+                output_,
+                row * GameBoard::kBoardSize + column + 1);
+            if (column + 1 < GameBoard::kBoardSize) {
+                output_ << '|';
             }
         }
         output_ << '\n';
         if (row + 1 < GameBoard::kBoardSize) {
-            output_ << "---+---+---\n";
+            output_ << "---+---+---      ---+---+---\n";
         }
     }
 }
@@ -121,7 +143,7 @@ void ConsoleUi::displayResult(GameResult result) const {
 void ConsoleUi::displayMoveError(MoveResult result) const {
     switch (result) {
     case MoveResult::OutOfBounds:
-        output_ << "範囲外です。行と列を1から3で入力してください。\n";
+        output_ << "範囲外です。マス番号を1から9で入力してください。\n";
         break;
     case MoveResult::Occupied:
         output_ << "そのマスは使用済みです。別のマスを選んでください。\n";

@@ -7,12 +7,20 @@
 
 namespace {
 
-void testParsesOneBasedMoveInput() {
+void testParsesNumberedMoveInput() {
     std::size_t row = 0;
     std::size_t column = 0;
 
-    assert(ConsoleUi::parseMoveInput("1 3", row, column));
+    assert(ConsoleUi::parseMoveInput("1", row, column));
     assert(row == 0);
+    assert(column == 0);
+
+    assert(ConsoleUi::parseMoveInput("5", row, column));
+    assert(row == 1);
+    assert(column == 1);
+
+    assert(ConsoleUi::parseMoveInput("9", row, column));
+    assert(row == 2);
     assert(column == 2);
 }
 
@@ -21,14 +29,14 @@ void testRejectsMalformedAndOutOfRangeMoveInput() {
     std::size_t column = 0;
 
     assert(!ConsoleUi::parseMoveInput("", row, column));
-    assert(!ConsoleUi::parseMoveInput("1", row, column));
-    assert(!ConsoleUi::parseMoveInput("1 2 extra", row, column));
-    assert(!ConsoleUi::parseMoveInput("0 1", row, column));
-    assert(!ConsoleUi::parseMoveInput("1 4", row, column));
+    assert(!ConsoleUi::parseMoveInput("1 2", row, column));
+    assert(!ConsoleUi::parseMoveInput("1 extra", row, column));
+    assert(!ConsoleUi::parseMoveInput("0", row, column));
+    assert(!ConsoleUi::parseMoveInput("10", row, column));
 }
 
 void testDisplaysInvalidAndOccupiedMoveMessages() {
-    std::istringstream input("invalid\n1 1\n1 1\n");
+    std::istringstream input("invalid\n1\n1\n");
     std::ostringstream output;
     ConsoleUi ui(input, output);
 
@@ -39,12 +47,16 @@ void testDisplaysInvalidAndOccupiedMoveMessages() {
     assert(text.find("そのマスは使用済みです") != std::string::npos);
     assert(text.find("手番: 〇") != std::string::npos);
     assert(text.find("手番: ×") != std::string::npos);
+    assert(text.find("盤面:            マス番号") != std::string::npos);
+    assert(text.find("   |   |          1 | 2 | 3 ") != std::string::npos);
+    assert(text.find("---+---+---      ---+---+---") != std::string::npos);
+    assert(text.find("   |   |          7 | 8 | 9 ") != std::string::npos);
 }
 
 void testDisplaysWinAndRestartsGame() {
     std::istringstream input(
-        "1 1\n2 1\n1 2\n2 2\n1 3\ny\n"
-        "1 1\n2 1\n1 2\n2 2\n1 3\nn\n");
+        "1\n4\n2\n5\n3\ny\n"
+        "1\n4\n2\n5\n3\nn\n");
     std::ostringstream output;
     ConsoleUi ui(input, output);
 
@@ -61,7 +73,7 @@ void testDisplaysWinAndRestartsGame() {
 
 void testDisplaysCrossWinResult() {
     std::istringstream input(
-        "1 1\n1 2\n2 1\n2 2\n3 3\n3 2\nn\n");
+        "1\n2\n4\n5\n9\n8\nn\n");
     std::ostringstream output;
     ConsoleUi ui(input, output);
 
@@ -72,7 +84,7 @@ void testDisplaysCrossWinResult() {
 
 void testDisplaysDrawResult() {
     std::istringstream input(
-        "1 1\n1 2\n1 3\n2 2\n2 1\n2 3\n3 2\n3 1\n3 3\nn\n");
+        "1\n2\n3\n5\n4\n6\n8\n7\n9\nn\n");
     std::ostringstream output;
     ConsoleUi ui(input, output);
 
@@ -84,7 +96,7 @@ void testDisplaysDrawResult() {
 }  // namespace
 
 int main() {
-    testParsesOneBasedMoveInput();
+    testParsesNumberedMoveInput();
     testRejectsMalformedAndOutOfRangeMoveInput();
     testDisplaysInvalidAndOccupiedMoveMessages();
     testDisplaysWinAndRestartsGame();

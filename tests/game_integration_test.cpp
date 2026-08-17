@@ -28,8 +28,8 @@ std::size_t countOccurrences(const std::string& text, const std::string& needle)
 
 void testCircleWinWithInputRejectionsAndRestart() {
     const std::string output = runGame(
-        "abc\n4 1\n1 1\n1 1\n2 1\n1 2\n2 2\n1 3\ny\n"
-        "1 1\n2 1\n1 2\n2 2\n1 3\nn\n");
+        "abc\n10\n1\n1\n4\n2\n5\n3\ny\n"
+        "1\n4\n2\n5\n3\nn\n");
 
     assert(output.find("入力形式または範囲外です") != std::string::npos);
     assert(output.find("そのマスは使用済みです") != std::string::npos);
@@ -40,7 +40,7 @@ void testCircleWinWithInputRejectionsAndRestart() {
 
 void testCrossWin() {
     const std::string output = runGame(
-        "1 1\n1 2\n2 1\n2 2\n3 3\n3 2\nn\n");
+        "1\n2\n4\n5\n9\n8\nn\n");
 
     assert(output.find("結果: × の勝ちです") != std::string::npos);
     assert(output.find("ゲームを終了します") != std::string::npos);
@@ -48,7 +48,7 @@ void testCrossWin() {
 
 void testDrawWithRestart() {
     const std::string drawMoves =
-        "1 1\n1 2\n1 3\n2 2\n2 1\n2 3\n3 2\n3 1\n3 3\n";
+        "1\n2\n3\n5\n4\n6\n8\n7\n9\n";
     const std::string output = runGame(drawMoves + "y\n" + drawMoves + "n\n");
 
     assert(countOccurrences(output, "結果: 引き分けです") == 2);
