@@ -5,12 +5,20 @@
 
 #include <cstddef>
 
+enum class GameResult {
+    InProgress,
+    CircleWon,
+    CrossWon,
+    Draw,
+};
+
 class GameRules {
 public:
     GameRules();
 
     Mark currentTurn() const;
     const GameBoard& board() const;
+    GameResult gameResult() const;
     MoveResult placeMark(std::size_t row, std::size_t column);
 
 private:
