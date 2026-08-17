@@ -15,6 +15,7 @@ enum class MoveResult {
     OutOfBounds,
     Occupied,
     InvalidMark,
+    GameFinished,
 };
 
 class GameBoard {

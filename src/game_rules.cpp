@@ -72,10 +72,19 @@ GameResult GameRules::gameResult() const {
 }
 
 MoveResult GameRules::placeMark(std::size_t row, std::size_t column) {
+    if (gameResult() != GameResult::InProgress) {
+        return MoveResult::GameFinished;
+    }
+
     const MoveResult result = board_.placeMark(row, column, currentTurn_);
-    if (result == MoveResult::Accepted) {
+    if (result == MoveResult::Accepted && gameResult() == GameResult::InProgress) {
         currentTurn_ = otherPlayer(currentTurn_);
     }
 
     return result;
+}
+
+void GameRules::restart() {
+    board_.reset();
+    currentTurn_ = Mark::Circle;
 }

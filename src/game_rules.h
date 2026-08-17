@@ -20,6 +20,7 @@ public:
     const GameBoard& board() const;
     GameResult gameResult() const;
     MoveResult placeMark(std::size_t row, std::size_t column);
+    void restart();
 
 private:
     GameBoard board_;
