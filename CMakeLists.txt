@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(tic_tac_toe_core
+    src/console_ui.cpp
     src/game_board.cpp
     src/game_rules.cpp
 )
@@ -35,4 +36,11 @@ if(BUILD_TESTING)
     target_link_libraries(game_rules_tests PRIVATE tic_tac_toe_core)
 
     add_test(NAME game_rules COMMAND game_rules_tests)
+
+    add_executable(console_ui_tests
+        tests/console_ui_test.cpp
+    )
+    target_link_libraries(console_ui_tests PRIVATE tic_tac_toe_core)
+
+    add_test(NAME console_ui COMMAND console_ui_tests)
 endif()
