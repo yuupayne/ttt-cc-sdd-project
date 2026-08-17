@@ -43,4 +43,11 @@ if(BUILD_TESTING)
     target_link_libraries(console_ui_tests PRIVATE tic_tac_toe_core)
 
     add_test(NAME console_ui COMMAND console_ui_tests)
+
+    add_executable(game_integration_tests
+        tests/game_integration_test.cpp
+    )
+    target_link_libraries(game_integration_tests PRIVATE tic_tac_toe_core)
+
+    add_test(NAME game_integration COMMAND game_integration_tests)
 endif()

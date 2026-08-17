@@ -35,7 +35,7 @@ void testDisplaysInvalidAndOccupiedMoveMessages() {
     ui.run();
 
     const std::string text = output.str();
-    assert(text.find("入力が不正です") != std::string::npos);
+    assert(text.find("入力形式または範囲外です") != std::string::npos);
     assert(text.find("そのマスは使用済みです") != std::string::npos);
     assert(text.find("手番: 〇") != std::string::npos);
     assert(text.find("手番: ×") != std::string::npos);

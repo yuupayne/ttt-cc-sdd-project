@@ -41,7 +41,7 @@ void ConsoleUi::run() {
             std::size_t row = 0;
             std::size_t column = 0;
             if (!parseMoveInput(moveInput, row, column)) {
-                output_ << "入力が不正です。行と列を1から3の整数で入力してください。\n";
+                output_ << "入力形式または範囲外です。行と列を1から3の整数で入力してください。\n";
                 continue;
             }
 
