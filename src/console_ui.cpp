@@ -9,9 +9,9 @@ namespace {
 const char* markText(Mark mark) {
     switch (mark) {
     case Mark::Circle:
-        return "〇";
+        return "o";
     case Mark::Cross:
-        return "×";
+        return "x";
     case Mark::Empty:
         return " ";
     }
@@ -20,12 +20,17 @@ const char* markText(Mark mark) {
 }
 
 void displayMarkCell(std::ostream& output, Mark mark) {
-    if (mark == Mark::Empty) {
+    switch (mark) {
+    case Mark::Empty:
         output << "   ";
-        return;
+        break;
+    case Mark::Circle:
+        output << " o ";
+        break;
+    case Mark::Cross:
+        output << " x ";
+        break;
     }
-
-    output << markText(mark) << ' ';
 }
 
 void displayNumberCell(std::ostream& output, std::size_t cellNumber) {
@@ -127,10 +132,10 @@ void ConsoleUi::displayBoard(const GameRules& rules) const {
 void ConsoleUi::displayResult(GameResult result) const {
     switch (result) {
     case GameResult::CircleWon:
-        output_ << "結果: 〇 の勝ちです。\n";
+        output_ << "結果: o の勝ちです。\n";
         break;
     case GameResult::CrossWon:
-        output_ << "結果: × の勝ちです。\n";
+        output_ << "結果: x の勝ちです。\n";
         break;
     case GameResult::Draw:
         output_ << "結果: 引き分けです。\n";

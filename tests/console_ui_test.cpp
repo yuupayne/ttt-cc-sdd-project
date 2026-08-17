@@ -45,12 +45,13 @@ void testDisplaysInvalidAndOccupiedMoveMessages() {
     const std::string text = output.str();
     assert(text.find("入力形式または範囲外です") != std::string::npos);
     assert(text.find("そのマスは使用済みです") != std::string::npos);
-    assert(text.find("手番: 〇") != std::string::npos);
-    assert(text.find("手番: ×") != std::string::npos);
+    assert(text.find("手番: o") != std::string::npos);
+    assert(text.find("手番: x") != std::string::npos);
     assert(text.find("盤面:            マス番号") != std::string::npos);
     assert(text.find("   |   |          1 | 2 | 3 ") != std::string::npos);
     assert(text.find("---+---+---      ---+---+---") != std::string::npos);
     assert(text.find("   |   |          7 | 8 | 9 ") != std::string::npos);
+    assert(text.find(" o |   |          1 | 2 | 3 ") != std::string::npos);
 }
 
 void testDisplaysWinAndRestartsGame() {
@@ -63,11 +64,11 @@ void testDisplaysWinAndRestartsGame() {
     ui.run();
 
     const std::string text = output.str();
-    const std::size_t firstCircleTurn = text.find("手番: 〇");
-    assert(text.find("結果: 〇 の勝ちです") != std::string::npos);
+    const std::size_t firstCircleTurn = text.find("手番: o");
+    assert(text.find("結果: o の勝ちです") != std::string::npos);
     assert(text.find("もう一度遊びますか (y/n): ") != std::string::npos);
     assert(firstCircleTurn != std::string::npos);
-    assert(text.find("手番: 〇", firstCircleTurn + 1) != std::string::npos);
+    assert(text.find("手番: o", firstCircleTurn + 1) != std::string::npos);
     assert(text.find("ゲームを終了します") != std::string::npos);
 }
 
@@ -79,7 +80,17 @@ void testDisplaysCrossWinResult() {
 
     ui.run();
 
-    assert(output.str().find("結果: × の勝ちです") != std::string::npos);
+    assert(output.str().find("結果: x の勝ちです") != std::string::npos);
+}
+
+void testAlignsMixedMarkRowsWithReferenceBoard() {
+    std::istringstream input("1\n4\n2\n5\n");
+    std::ostringstream output;
+    ConsoleUi ui(input, output);
+
+    ui.run();
+
+    assert(output.str().find(" x | x |          4 | 5 | 6 ") != std::string::npos);
 }
 
 void testDisplaysDrawResult() {
@@ -101,5 +112,6 @@ int main() {
     testDisplaysInvalidAndOccupiedMoveMessages();
     testDisplaysWinAndRestartsGame();
     testDisplaysCrossWinResult();
+    testAlignsMixedMarkRowsWithReferenceBoard();
     testDisplaysDrawResult();
 }

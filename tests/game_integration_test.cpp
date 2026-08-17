@@ -33,8 +33,8 @@ void testCircleWinWithInputRejectionsAndRestart() {
 
     assert(output.find("入力形式または範囲外です") != std::string::npos);
     assert(output.find("そのマスは使用済みです") != std::string::npos);
-    assert(countOccurrences(output, "結果: 〇 の勝ちです") == 2);
-    assert(countOccurrences(output, "手番: 〇") >= 3);
+    assert(countOccurrences(output, "結果: o の勝ちです") == 2);
+    assert(countOccurrences(output, "手番: o") >= 3);
     assert(output.find("ゲームを終了します") != std::string::npos);
 }
 
@@ -42,7 +42,7 @@ void testCrossWin() {
     const std::string output = runGame(
         "1\n2\n4\n5\n9\n8\nn\n");
 
-    assert(output.find("結果: × の勝ちです") != std::string::npos);
+    assert(output.find("結果: x の勝ちです") != std::string::npos);
     assert(output.find("ゲームを終了します") != std::string::npos);
 }
 
@@ -52,7 +52,7 @@ void testDrawWithRestart() {
     const std::string output = runGame(drawMoves + "y\n" + drawMoves + "n\n");
 
     assert(countOccurrences(output, "結果: 引き分けです") == 2);
-    assert(countOccurrences(output, "手番: 〇") >= 3);
+    assert(countOccurrences(output, "手番: o") >= 3);
     assert(output.find("ゲームを終了します") != std::string::npos);
 }
 
